@@ -1,3 +1,23 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; padding: 1rem;
+  display: grid; place-items: center;
+  font-family: system-ui, sans-serif; background: #eef1f7;
+}
+.card {
+  width: 100%; max-width: 48rem;
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.1);
+}
+.panel { display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding: 2rem; }
+input, button { font: inherit; padding: 0.6rem; border-radius: 6px; }
+input { border: 1px solid #bbb; }
+button { border: 0; background: #3b5bdb; color: #fff; cursor: pointer; margin-top: 0.5rem; }
+
+@media (max-width: 600px) {
+  .card { grid-template-columns: 1fr; }
+}
 .card { position: relative; overflow: hidden; }
 .overlay {
   position: absolute; top: 0; bottom: 0; left: 50%; width: 50%;
@@ -14,3 +34,33 @@
   .show-register #register-form { display: flex; }
   .panel .switch { display: block; }
 }
+.christmas { background: linear-gradient(#0b2545, #13315c); }
+.christmas::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, #fff 2px, transparent 3px),
+                    radial-gradient(circle, #fff 1px, transparent 2px);
+  background-size: 110px 110px, 70px 70px;
+  animation: snow 12s linear infinite;
+}
+@keyframes snow { to { background-position: 0 660px, 0 420px; } }
+@media (prefers-reduced-motion: reduce) {
+  .christmas::before { animation: none; }
+  .overlay { transition: none; }
+}
+
+.christmas .card { z-index: 1; background: #fffaf3; border-top: 6px solid #d4a017; }
+.christmas button { background: #b11226; }
+.christmas .overlay { background: linear-gradient(135deg, #14532d, #b11226); }
+.christmas .overlay::before { content: "🎅"; font-size: 3.5rem; }
+.christmas .overlay button { background: transparent; border: 2px solid #fff; }
+.christmas .panel .switch,
+.christmas .panel .show-password { background: none; color: #14532d; text-decoration: underline; }
+.christmas .panel .show-password { align-self: flex-start; margin: 0; padding: 0.25rem 0; }
+.christmas h1::before { content: "🎄 "; }
+.christmas h2::before { content: "🎁 "; }
+.christmas input:focus-visible,
+.christmas button:focus-visible { outline: 3px solid #d4a017; outline-offset: 2px; }
+
+.error { color: #b11226; }
+.error:empty { display: none; }
+input[aria-invalid="true"] { border: 2px solid #b11226; }

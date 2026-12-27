@@ -7,14 +7,15 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
-<body>
-  <main class="card">
+<body class="christmas">
+    <main class="card">
     <form id="login-form" class="panel">
       <h1>Log in</h1>
       <label for="login-email">Email</label>
       <input id="login-email" type="email" autocomplete="email" required>
       <label for="login-password">Password</label>
       <input id="login-password" type="password" autocomplete="current-password" required>
+      <button type="button" class="show-password" data-target="login-password">Show password</button>
       <button type="submit">Log in</button>
       <p class="message" aria-live="polite"></p>
       <button type="button" class="switch" data-toggle>New here? Register</button>
@@ -28,6 +29,8 @@
       <input id="email" type="email" autocomplete="email" required>
       <label for="password">Password</label>
       <input id="password" type="password" autocomplete="new-password" minlength="8" required>
+      <small>At least 8 characters</small>
+<button type="button" class="show-password" data-target="password">Show password</button>
       <button type="submit">Create account</button>
       <p class="message" aria-live="polite"></p>
       <button type="button" class="switch" data-toggle>Have an account? Log in</button>
