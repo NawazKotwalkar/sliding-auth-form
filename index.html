@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Login and Register</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <main class="card">
@@ -15,6 +16,8 @@
       <label for="login-password">Password</label>
       <input id="login-password" type="password" autocomplete="current-password" required>
       <button type="submit">Log in</button>
+      <p class="message" aria-live="polite"></p>
+      <button type="button" class="switch" data-toggle>New here? Register</button>
     </form>
 
     <form id="register-form" class="panel">
@@ -26,7 +29,14 @@
       <label for="password">Password</label>
       <input id="password" type="password" autocomplete="new-password" minlength="8" required>
       <button type="submit">Create account</button>
+      <p class="message" aria-live="polite"></p>
+      <button type="button" class="switch" data-toggle>Have an account? Log in</button>
     </form>
+
+    <div class="overlay">
+      <p id="overlay-text"></p>
+      <button type="button" id="overlay-button" data-toggle></button>
+    </div>
   </main>
 </body>
 </html>
